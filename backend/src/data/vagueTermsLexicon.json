@@ -1,0 +1,154 @@
+[
+  {
+    "term": "modern",
+    "pattern": "\\bmodern\\b",
+    "category": "visual",
+    "unsettledDecision": "Visual aesthetic, color/typography system, and reference examples are undefined.",
+    "suggestedQuestion": "What specific design style or 2-3 reference websites represent the 'modern' look you want?",
+    "priority": "Medium"
+  },
+  {
+    "term": "simple",
+    "pattern": "\\bsimple\\b",
+    "category": "scope",
+    "unsettledDecision": "Exact page count, sections, and feature exclusions are not defined.",
+    "suggestedQuestion": "Which exact pages and core features should be included in a 'simple' version, and what is explicitly out of scope?",
+    "priority": "High"
+  },
+  {
+    "term": "clean",
+    "pattern": "\\bclean\\b",
+    "category": "visual",
+    "unsettledDecision": "Layout density, whitespace, and visual hierarchy expectations are unspecified.",
+    "suggestedQuestion": "Can you share an example of a layout you consider 'clean' and confirm the content blocks each page should hold?",
+    "priority": "Medium"
+  },
+  {
+    "term": "cleaner",
+    "pattern": "\\bcleaner\\b",
+    "category": "visual",
+    "unsettledDecision": "Which current UI elements feel cluttered and what layout changes are expected are undefined.",
+    "suggestedQuestion": "Which specific parts of the current page feel cluttered, and what layout changes define a 'cleaner' redesign?",
+    "priority": "Medium"
+  },
+  {
+    "term": "ASAP",
+    "pattern": "\\basap\\b",
+    "category": "timeline",
+    "unsettledDecision": "No concrete target launch date or milestone schedule is provided.",
+    "suggestedQuestion": "What is the exact target launch date (day/month) and any fixed milestone dates?",
+    "priority": "Blocker"
+  },
+  {
+    "term": "quickly",
+    "pattern": "\\bquickly\\b",
+    "category": "timeline",
+    "unsettledDecision": "Delivery timeframe and turnaround expectations are unquantified.",
+    "suggestedQuestion": "What exact calendar date do you need the final deliverable live by?",
+    "priority": "Blocker"
+  },
+  {
+    "term": "fast",
+    "pattern": "\\bfast\\b",
+    "category": "timeline",
+    "unsettledDecision": "Could mean either rapid delivery schedule or page-load performance targets.",
+    "suggestedQuestion": "Does 'fast' refer to the delivery deadline, page-load speed targets, or both — and what are the exact numbers?",
+    "priority": "High"
+  },
+  {
+    "term": "user-friendly",
+    "pattern": "\\buser[-\\s]?friendly\\b",
+    "category": "ux",
+    "unsettledDecision": "Target user flows, accessibility standards, and usability criteria are unspecified.",
+    "suggestedQuestion": "Which primary user actions must be effortless, and do you require specific accessibility or mobile usability criteria?",
+    "priority": "High"
+  },
+  {
+    "term": "basic",
+    "pattern": "\\bbasic\\b",
+    "category": "scope",
+    "unsettledDecision": "Minimum viable feature set vs. omitted advanced workflows is not enumerated.",
+    "suggestedQuestion": "Which exact features are mandatory in this 'basic' release versus deferred to a later phase?",
+    "priority": "High"
+  },
+  {
+    "term": "scalable",
+    "pattern": "\\bscalable\\b",
+    "category": "scope",
+    "unsettledDecision": "Expected user/traffic volume, multi-staff permissions, and infrastructure needs are undefined.",
+    "suggestedQuestion": "What user volume, staff accounts, or future integrations must the system support for 'scalable' capacity?",
+    "priority": "High"
+  },
+  {
+    "term": "affordable",
+    "pattern": "\\baffordable\\b",
+    "category": "budget",
+    "unsettledDecision": "Budget range, fixed-fee ceiling, and payment constraints are not specified.",
+    "suggestedQuestion": "What is your target budget range or maximum cap so we can scope deliverables accordingly?",
+    "priority": "Blocker"
+  },
+  {
+    "term": "soon",
+    "pattern": "\\bsoon\\b",
+    "category": "timeline",
+    "unsettledDecision": "Target launch date and review turnaround window are undefined.",
+    "suggestedQuestion": "What specific calendar date corresponds to 'soon' for launch?",
+    "priority": "Blocker"
+  },
+  {
+    "term": "professional",
+    "pattern": "\\bprofessional\\b",
+    "category": "visual",
+    "unsettledDecision": "Brand guidelines, tone of copy, and visual trust signals are unspecified.",
+    "suggestedQuestion": "Do you have existing brand guidelines (logo, fonts, colors) and trust elements (testimonials, logos) ready to provide?",
+    "priority": "Medium"
+  },
+  {
+    "term": "nice",
+    "pattern": "\\bnice\\b",
+    "category": "visual",
+    "unsettledDecision": "Subjective quality expectation lacks concrete visual or functional acceptance criteria.",
+    "suggestedQuestion": "What concrete visual or functional criteria will determine that the final result meets your expectations?",
+    "priority": "Medium"
+  },
+  {
+    "term": "easily",
+    "pattern": "\\beasily\\b",
+    "category": "ux",
+    "unsettledDecision": "Desired UX flow (e.g., interactive map vs. embedded directions vs. single-click nav) is unspecified.",
+    "suggestedQuestion": "How should visitors accomplish this action (e.g., embedded Google Map, header CTA, dedicated section)?",
+    "priority": "Medium"
+  },
+  {
+    "term": "next month",
+    "pattern": "\\bnext\\s+month\\b",
+    "category": "timeline",
+    "unsettledDecision": "Exact day-of-month deadline and review buffer are unspecified.",
+    "suggestedQuestion": "Which exact date next month is the hard launch deadline, and when can content/feedback be delivered?",
+    "priority": "Blocker"
+  },
+  {
+    "term": "before the holiday rush",
+    "pattern": "\\bbefore\\s+the\\s+holiday\\s+rush\\b",
+    "category": "timeline",
+    "unsettledDecision": "Which holiday and the exact cutoff date before traffic spikes are unspecified.",
+    "suggestedQuestion": "Which specific holiday are you targeting, and what exact calendar date must the site be live?",
+    "priority": "Blocker"
+  },
+  {
+    "term": "lightweight",
+    "pattern": "\\blightweight\\b",
+    "category": "scope",
+    "unsettledDecision": "Could mean minimal feature footprint, no CMS/backend, or strict bundle/asset budget.",
+    "suggestedQuestion": "By 'lightweight', do you prefer a static site without a CMS/backend or specific page-weight limits?",
+    "priority": "Medium"
+  },
+  {
+    "term": "polish",
+    "pattern": "\\bpolish(?:ed|ing)?\\b",
+    "category": "visual",
+    "unsettledDecision": "Specific animations, micro-interactions, or QA/design refinement items are undefined.",
+    "suggestedQuestion": "Which specific visual refinements, animations, or QA checks are expected as part of 'polish'?",
+    "priority": "Medium"
+  }
+]

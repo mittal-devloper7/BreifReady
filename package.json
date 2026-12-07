@@ -1,0 +1,19 @@
+{
+  "name": "briefready",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "backend"
+  ],
+  "scripts": {
+    "build": "npm run build -w @briefready/shared && npm run build -w @briefready/backend",
+    "dev:backend": "npm run dev -w @briefready/backend",
+    "test": "npm test -w @briefready/backend",
+    "typecheck": "npm run typecheck -w @briefready/shared && npm run typecheck -w @briefready/backend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
