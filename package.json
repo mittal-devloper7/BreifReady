@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "npm run build -w @briefready/shared && npm run build -w @briefready/backend && npm run build -w @briefready/frontend",
+    "build:vercel": "npm run build -w @briefready/shared && npm run build -w @briefready/frontend && node scripts/prepareVercelOutput.mjs",
     "dev:backend": "npm run dev -w @briefready/backend",
     "dev:frontend": "npm run dev -w @briefready/frontend",
     "test": "npm test -w @briefready/backend && npm test -w @briefready/frontend",
