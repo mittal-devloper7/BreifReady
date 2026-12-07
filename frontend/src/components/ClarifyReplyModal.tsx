@@ -35,9 +35,7 @@ export function ClarifyReplyModal({
       return;
     }
     setReplyText("");
-    const focusTimer = setTimeout(() => {
-      textareaRef.current?.focus();
-    }, 0);
+    textareaRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !isSubmitting) {
@@ -47,7 +45,6 @@ export function ClarifyReplyModal({
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      clearTimeout(focusTimer);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, isSubmitting, onClose]);
@@ -169,6 +166,7 @@ export function ClarifyReplyModal({
           {errorMessage && (
             <div
               role="alert"
+              aria-live="polite"
               className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800"
             >
               {errorMessage}

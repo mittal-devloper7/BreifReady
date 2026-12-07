@@ -418,6 +418,14 @@ export function App() {
         onClose={() => setIsClarifyOpen(false)}
         onSubmit={(reply) => void handleClarifySubmit(reply)}
       />
+
+      <div role="status" aria-live="polite" className="sr-only">
+        {copiedBrief
+          ? "Brief copied to clipboard."
+          : copiedQuestions
+            ? "Questions copied to clipboard."
+            : ""}
+      </div>
     </div>
   );
 }

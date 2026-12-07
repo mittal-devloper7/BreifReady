@@ -116,6 +116,7 @@ export function AuditWorkspace({
       {audit.auditMeta.mode === "degraded_fallback" && (
         <div
           role="status"
+          aria-live="polite"
           className="flex items-start gap-2.5 border-b border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"
         >
           <AlertTriangle
@@ -134,6 +135,7 @@ export function AuditWorkspace({
       {clarifyBanner && (
         <div
           role="status"
+          aria-live="polite"
           className="flex items-center justify-between gap-2 border-b border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-medium text-indigo-900"
         >
           <div className="flex items-center gap-2">

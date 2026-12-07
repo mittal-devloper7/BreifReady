@@ -1,12 +1,26 @@
 import rateLimit from "express-rate-limit";
 import { getEnvConfig } from "../config/env.js";
 
-export function createReviewRateLimiter(enableInTest = false) {
+export interface RateLimiterOptions {
+  enableInTest?: boolean;
+  max?: number;
+  windowMs?: number;
+}
+
+export function createReviewRateLimiter(
+  optionsOrFlag: boolean | RateLimiterOptions = false
+) {
   const env = getEnvConfig();
+  const options: RateLimiterOptions =
+    typeof optionsOrFlag === "boolean"
+      ? { enableInTest: optionsOrFlag }
+      : optionsOrFlag;
+
+  const enableInTest = options.enableInTest ?? false;
 
   return rateLimit({
-    windowMs: env.rateLimitWindowMs,
-    limit: env.rateLimitMax,
+    windowMs: options.windowMs ?? env.rateLimitWindowMs,
+    limit: options.max ?? env.rateLimitMax,
     standardHeaders: "draft-7",
     legacyHeaders: false,
     skip: () => !enableInTest && process.env.NODE_ENV === "test",

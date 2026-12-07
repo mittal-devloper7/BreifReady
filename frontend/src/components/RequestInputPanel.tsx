@@ -209,6 +209,7 @@ export function RequestInputPanel({
         {errorMessage && (
           <div
             role="alert"
+            aria-live="polite"
             className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"
           >
             {errorMessage}
