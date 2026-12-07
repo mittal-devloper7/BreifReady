@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type {
   QuestionPriority,
   SourceSegment,
@@ -5,7 +6,6 @@ import type {
   VagueTermCategory,
   VagueTermFlag,
 } from "@briefready/shared";
-import lexiconData from "../data/vagueTermsLexicon.json" with { type: "json" };
 import type { RawLlmVagueTerm } from "../validation/schemas.js";
 import { matchQuote } from "./quoteMatcher.js";
 
@@ -32,7 +32,9 @@ export interface VagueTermScanResult {
   lexiconQuestions: LexiconQuestionCandidate[];
 }
 
-const LEXICON: readonly LexiconEntry[] = lexiconData as LexiconEntry[];
+const LEXICON: readonly LexiconEntry[] = JSON.parse(
+  readFileSync(new URL("../data/vagueTermsLexicon.json", import.meta.url), "utf8")
+) as LexiconEntry[];
 
 function offsetsOverlap(a: TextOffsets, b: TextOffsets): boolean {
   return a[0] < b[1] && b[0] < a[1];

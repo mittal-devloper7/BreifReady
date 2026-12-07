@@ -78,17 +78,19 @@ npm run dev:frontend
 npm run typecheck
 npm run build
 npm test
+npm run verify:live -- http://127.0.0.1:4000
 ```
 
 * **Backend test suite (`backend/tests/`):** Quote matcher, deterministic verification engine & hallucination auto-downgrade, Stage 4 degraded fallback, Supertest API + privacy log checks, and 15 adversarial/security edge-case tests.
-* **Frontend test suite (`frontend/tests/`):** Segment highlight builder, PII detector/redactor, Plain/Markdown & WhatsApp/Email formatters, React Testing Library split-pane workflows, keyboard tab navigation, `Escape` modal dismissal, and manual-edit preservation during clarification.
+* **Frontend test suite (`frontend/tests/`):** Segment highlight builder, PII detector/redactor, API client URL normalization/error handling, Plain/Markdown & WhatsApp/Email formatters, React Testing Library split-pane workflows, keyboard tab navigation, `Escape` modal dismissal, and manual-edit preservation during clarification.
+* **Live verification script ([scripts/verifyLiveDeployment.mjs](scripts/verifyLiveDeployment.mjs)):** Runs 5 live HTTP checks (`/api/health`, Café sample audit, `"To be confirmed"` lock check, `/api/review/clarify`, and 10-char 400 validation) against any local or deployed Render API URL.
 
 ---
 
 ## Deployment Guide (Render + Vercel)
 
 ### Backend on Render (`render.yaml`)
-* **Build Command:** `npm ci && npm run build -w @briefready/shared && npm run build -w @briefready/backend`
+* **Build Command:** `npm ci --include=dev && npm run build -w @briefready/shared && npm run build -w @briefready/backend`
 * **Start Command:** `node backend/dist/server.js`
 * **Health Check Path:** `/api/health`
 * **Required Render Environment Variables:**
@@ -96,7 +98,7 @@ npm test
   * `CORS_ORIGIN`: Your deployed Vercel origin (e.g., `https://briefready.vercel.app`)
 
 ### Frontend on Vercel (`vercel.json`)
-* **Install Command:** `npm ci`
+* **Install Command:** `npm ci --include=dev`
 * **Build Command:** `npm run build -w @briefready/shared && npm run build -w @briefready/frontend`
 * **Output Directory:** `frontend/dist`
 * **Required Vercel Environment Variable:**

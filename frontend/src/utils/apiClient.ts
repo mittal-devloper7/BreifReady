@@ -23,14 +23,18 @@ export class ApiClientError extends Error {
   }
 }
 
-const DEFAULT_TIMEOUT_MS = 25_000;
+const DEFAULT_TIMEOUT_MS = 35_000;
 
-export function getApiBaseUrl(): string {
-  const configured = import.meta.env.VITE_API_BASE_URL?.trim() ?? "";
-  if (!configured) {
+export function normalizeApiBaseUrl(raw?: string): string {
+  const trimmed = (raw ?? "").trim();
+  if (!trimmed) {
     return "";
   }
-  return configured.replace(/\/+$/, "");
+  return trimmed.replace(/\/+$/, "");
+}
+
+export function getApiBaseUrl(): string {
+  return normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 }
 
 interface ErrorResponseShape {
@@ -64,7 +68,7 @@ async function postJson<TRequest, TResponse>(
     clearTimeout(timer);
     if (error instanceof Error && error.name === "AbortError") {
       throw new ApiClientError(
-        "The request timed out while waiting for the server. Please try again.",
+        "The request timed out while waiting for the server (the backend may still be waking up). Please try again in a few seconds.",
         0,
         "TIMEOUT_ERROR"
       );

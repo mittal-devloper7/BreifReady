@@ -13,9 +13,10 @@
     "dev:backend": "npm run dev -w @briefready/backend",
     "dev:frontend": "npm run dev -w @briefready/frontend",
     "test": "npm test -w @briefready/backend && npm test -w @briefready/frontend",
-    "typecheck": "npm run typecheck -w @briefready/shared && npm run typecheck -w @briefready/backend && npm run typecheck -w @briefready/frontend"
+    "typecheck": "npm run typecheck -w @briefready/shared && npm run typecheck -w @briefready/backend && npm run typecheck -w @briefready/frontend",
+    "verify:live": "node scripts/verifyLiveDeployment.mjs"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.18.0"
   }
 }

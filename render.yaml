@@ -3,12 +3,14 @@ services:
     name: briefready-api
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build -w @briefready/shared && npm run build -w @briefready/backend
+    buildCommand: npm ci --include=dev && npm run build -w @briefready/shared && npm run build -w @briefready/backend
     startCommand: node backend/dist/server.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: "22.14.0"
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
       - key: GEMINI_TIMEOUT_MS
