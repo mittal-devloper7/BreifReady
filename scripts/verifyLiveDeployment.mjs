@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
 
-const rawArg = process.argv[2] ?? "http://127.0.0.1:4000";
-const baseUrl = rawArg.trim().replace(/\/+$/, "");
+const args = process.argv.slice(2);
+const requireAi = args.includes("--require-ai");
+const urlArg = args.find((arg) => !arg.startsWith("--")) ?? "http://127.0.0.1:4000";
+const baseUrl = urlArg.trim().replace(/\/+$/, "");
 
 const CAFE_SAMPLE =
   "Hey, we need a modern website quickly for our café. Keep it simple and mobile-friendly. Customers should see our menu and find our location easily. Let's launch before the holiday rush.";
@@ -15,6 +17,27 @@ const MANDATORY_BRIEF_FIELDS = [
   "constraintsAndBudget",
   "definitionOfDone",
 ];
+
+function formatMetrics(json) {
+  const meta = json?.auditMeta ?? {};
+  return [
+    `mode=${meta.mode}`,
+    `verifiedQuotes=${meta.verifiedQuotes ?? 0}`,
+    `downgradedQuotes=${meta.downgradedQuotes ?? 0}`,
+    `vagueTermsCount=${meta.vagueTermsDetected ?? json?.vagueTerms?.length ?? 0}`,
+    `deliverablesCount=${json?.deliverablesChecklist?.length ?? 0}`,
+    `questionsCount=${json?.questions?.length ?? 0}`,
+    `latencyMs=${meta.processingTimeMs ?? 0}`,
+  ].join(" ");
+}
+
+function assertAiIfRequired(json) {
+  if (requireAi && json?.auditMeta?.mode !== "ai_verified") {
+    throw new Error(
+      `Expected mode === 'ai_verified' (--require-ai), got '${json?.auditMeta?.mode}'. fallbackReason=${json?.auditMeta?.fallbackReason ?? "none"}`
+    );
+  }
+}
 
 async function postJson(path, body) {
   const controller = new AbortController();
@@ -55,6 +78,7 @@ async function runChecks() {
             json.auditMeta?.mode === "degraded_fallback",
           `Invalid auditMeta.mode: ${json.auditMeta?.mode}`
         );
+        assertAiIfRequired(json);
         assert.ok(
           Array.isArray(json.vagueTerms) && json.vagueTerms.length >= 3,
           `Expected vagueTerms >= 3, got ${json.vagueTerms?.length}`
@@ -63,6 +87,14 @@ async function runChecks() {
           Array.isArray(json.questions) && json.questions.length <= 7,
           `Expected questions <= 7, got ${json.questions?.length}`
         );
+
+        if (json.auditMeta.mode === "ai_verified") {
+          assert.ok(
+            json.auditMeta.verifiedQuotes >= 3,
+            `Expected verifiedQuotes >= 3 in ai_verified mode, got ${json.auditMeta.verifiedQuotes}`
+          );
+        }
+
         for (const req of json.requirements ?? []) {
           if (req.verificationStatus === "verified" && Array.isArray(req.offsets)) {
             const [start, end] = req.offsets;
@@ -73,7 +105,8 @@ async function runChecks() {
             );
           }
         }
-        return `mode=${json.auditMeta.mode} vagueTerms=${json.vagueTerms.length} questions=${json.questions.length}`;
+
+        return formatMetrics(json);
       },
     },
     {
@@ -83,6 +116,7 @@ async function runChecks() {
           text: "Build a modern website quickly",
         });
         assert.equal(status, 200, `Expected HTTP 200, got ${status}`);
+        assertAiIfRequired(json);
         assert.equal(
           json.deliverablesChecklist?.length,
           0,
@@ -95,17 +129,18 @@ async function runChecks() {
             `Expected ${field} === 'To be confirmed', got ${json.briefFields?.[field]}`
           );
         }
-        return `mode=${json.auditMeta.mode} deliverables=0 all_fields=To be confirmed`;
+        return formatMetrics(json);
       },
     },
     {
-      name: "4. POST /api/review/clarify returns HTTP 200 and valid replyStartOffset > 0",
+      name: "4. POST /api/review/clarify returns HTTP 200, valid replyStartOffset > 0, and promotes clarified fields in ai_verified mode",
       fn: async () => {
         const { status, json } = await postJson("/api/review/clarify", {
           originalRequest: "Build a modern website quickly",
           clientReply: "3 pages: Home, Services, Contact; due Dec 20; I will send copy",
         });
         assert.equal(status, 200, `Expected HTTP 200, got ${status}`);
+        assertAiIfRequired(json);
         assert.equal(
           typeof json.replyStartOffset,
           "number",
@@ -115,7 +150,24 @@ async function runChecks() {
           json.replyStartOffset > 0,
           `Expected replyStartOffset > 0, got ${json.replyStartOffset}`
         );
-        return `mode=${json.auditMeta.mode} replyStartOffset=${json.replyStartOffset}`;
+
+        let promotedNote = "";
+        if (json.auditMeta.mode === "ai_verified") {
+          const targetFields = ["deliverablesAndPages", "deadline", "contentAndAssets"];
+          const promotedFields = targetFields.filter(
+            (key) =>
+              json.briefFields?.[key] &&
+              json.briefFields[key] !== "To be confirmed" &&
+              json.briefFieldMeta?.[key]?.updated === true
+          );
+          assert.ok(
+            promotedFields.length >= 2,
+            `Expected at least 2 of [${targetFields.join(", ")}] promoted with updated=true, got [${promotedFields.join(", ")}]`
+          );
+          promotedNote = ` promoted=[${promotedFields.join(",")}]`;
+        }
+
+        return `${formatMetrics(json)} replyStartOffset=${json.replyStartOffset}${promotedNote}`;
       },
     },
     {
@@ -129,7 +181,9 @@ async function runChecks() {
     },
   ];
 
-  console.log(`BriefReady Live Verification Target: ${baseUrl}`);
+  console.log(
+    `BriefReady Live Verification Target: ${baseUrl} (requireAi=${requireAi})`
+  );
   let failures = 0;
 
   for (const check of checks) {

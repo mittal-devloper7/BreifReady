@@ -44,13 +44,18 @@ function parsePositiveInt(raw: string | undefined, fallback: number): number {
 export function getEnvConfig(): EnvConfig {
   loadEnvFiles();
 
-  const rawKey = process.env.GEMINI_API_KEY?.trim();
-  const geminiApiKey =
-    rawKey && rawKey !== "your_gemini_api_key_here" ? rawKey : undefined;
+  const rawGeminiKey = process.env.GEMINI_API_KEY?.trim();
+  const rawGoogleKey = process.env.GOOGLE_API_KEY?.trim();
+  const candidateKey =
+    rawGeminiKey && rawGeminiKey !== "your_gemini_api_key_here"
+      ? rawGeminiKey
+      : rawGoogleKey && rawGoogleKey !== "your_google_api_key_here"
+        ? rawGoogleKey
+        : undefined;
 
   return {
     port: parsePositiveInt(process.env.PORT, 4000),
-    geminiApiKey,
+    geminiApiKey: candidateKey,
     geminiModel: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
     corsOrigin: process.env.CORS_ORIGIN?.trim() || "http://localhost:5173",
     rateLimitWindowMs: parsePositiveInt(
@@ -58,6 +63,6 @@ export function getEnvConfig(): EnvConfig {
       900_000
     ),
     rateLimitMax: parsePositiveInt(process.env.RATE_LIMIT_MAX, 30),
-    geminiTimeoutMs: parsePositiveInt(process.env.GEMINI_TIMEOUT_MS, 15_000),
+    geminiTimeoutMs: parsePositiveInt(process.env.GEMINI_TIMEOUT_MS, 25_000),
   };
 }
